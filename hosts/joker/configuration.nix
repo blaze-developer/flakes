@@ -10,11 +10,7 @@
     bluetooth.enable = true;
   };
 
-  suites.robotics = {
-    enable = true;
-    systemcore = true;
-  };
-
+  suites.robotics.enable = true;
   suites.gaming.enable = true;
   suites.music.enable = true;
 

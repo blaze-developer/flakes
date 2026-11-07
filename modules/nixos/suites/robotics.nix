@@ -21,8 +21,6 @@ in {
 
     environment.systemPackages = with pkgs;
       [
-        pathplanner
-        choreo
         wpilib.roborioteamnumbersetter
         wpilib.sysid
         wpilib.wpical
@@ -30,18 +28,18 @@ in {
 
         advantagescope
         limelight-hardware-manager
+        rev-hardware-client-2
+        pathplanner
+        choreo
+
+        android-tools
+        arduino-cli
+        arduino
       ]
       ++ (with stable; [
         emscripten
       ])
       ++ lib.optionals cfg.ftc [
-        # Android / FTC Tooling
-        android-tools
-
-        # Arduino
-        arduino-cli
-        arduino
-
         (pkgs.symlinkJoin {
           name = "android-studio-wayland";
           paths = [pkgs.android-studio];
