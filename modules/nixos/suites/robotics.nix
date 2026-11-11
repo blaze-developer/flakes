@@ -21,7 +21,6 @@ in {
 
     environment.systemPackages = with pkgs;
       [
-        wpilib.roborioteamnumbersetter
         wpilib.sysid
         wpilib.wpical
         wpilib.firstdriverstation
@@ -55,6 +54,7 @@ in {
     services.udev.packages = with pkgs; [
       wpilib.firstdriverstation
       limelight-hardware-manager
+      rev-hardware-client-2
     ];
 
     # FIRST DS Watching Workaround

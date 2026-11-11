@@ -3,11 +3,34 @@
   config,
   pkgs,
   ...
-}: let
+}:
+let
   cfg = config.desktop.wm;
-in {
+in
+{
   options.desktop.wm = {
     enable = lib.mkEnableOption "a window manager";
+    monitors = lib.mkOption {
+      type = lib.types.listOf (
+        lib.types.submodule {
+          options = {
+            name = lib.mkOption { type = lib.types.str; };
+            resolution = lib.mkOption {
+              type = lib.types.str;
+              default = "preferred";
+            };
+            position = lib.mkOption {
+              type = lib.types.str;
+              default = "auto";
+            };
+            scale = lib.mkOption {
+              type = lib.types.number;
+              default = 1.0;
+            };
+          };
+        }
+      );
+    };
     scaling = lib.mkOption {
       type = lib.types.float;
       default = 1.0;
@@ -22,13 +45,24 @@ in {
       enable = true;
       package = null;
       portalPackage = null;
-      systemd.variables = ["--all"];
+      systemd.variables = [ "--all" ];
       configType = "hyprlang";
       settings = {
-        monitor = "eDP-1, preferred, auto, ${toString cfg.scaling}";
+
+        monitor = map (
+          {
+            name,
+            resolution,
+            position,
+            scale,
+          }:
+          "${name}, ${resolution}, ${position}, ${toString scale}"
+        ) cfg.monitors;
 
         env = [
-          "QT_SCALE_FACTOR,${toString cfg.scaling}"
+          "QT_SCREEN_SCALE_FACTORS,${
+            lib.strings.concatStringsSep ";" (map ({ name, scale, ... }: "${name}=${toString scale}") cfg.monitors)
+          }"
           "ELECTRON_OZONE_PLATFORM_HINT,auto"
         ];
 
@@ -119,55 +153,55 @@ in {
         ];
 
         # Bindings only available when unlocked
-        bind =
-          [
-            # Navigation
-            "SUPER, RETURN, exec, alacritty"
-            "SUPER, SPACE, exec, killall &  wofi --show drun -GI"
-            "SUPER, C, killactive,"
-            "SUPER, M, exit,"
-            "SUPER, B, exec, floorp"
-            # "SUPER, P, psuedo,"
-            "SUPER, F, togglefloating"
-            "SUPER SHIFT, F, fullscreen"
-            "SUPER, J, layoutmsg, togglesplit"
+        bind = [
+          # Navigation
+          "SUPER, RETURN, exec, alacritty"
+          "SUPER, SPACE, exec, killall &  wofi --show drun -GI"
+          "SUPER, C, killactive,"
+          "SUPER, M, exit,"
+          "SUPER, B, exec, floorp"
+          # "SUPER, P, psuedo,"
+          "SUPER, F, togglefloating"
+          "SUPER SHIFT, F, fullscreen"
+          "SUPER, J, layoutmsg, togglesplit"
 
-            "SUPER, left, movefocus, l"
-            "SUPER, right, movefocus, r"
-            "SUPER, up, movefocus, u"
-            "SUPER, down, movefocus, d"
+          "SUPER, left, movefocus, l"
+          "SUPER, right, movefocus, r"
+          "SUPER, up, movefocus, u"
+          "SUPER, down, movefocus, d"
 
-            # Scrolling
-            "SUPER, mouse_down, workspace, e+1"
-            "SUPER, mouse_up, workspace, e-1"
+          # Scrolling
+          "SUPER, mouse_down, workspace, e+1"
+          "SUPER, mouse_up, workspace, e-1"
 
-            # FKeys
-            "SUPER SHIFT, S, exec, grimblast copy area"
-            ", Print, exec, grimblast copy screen"
+          # FKeys
+          "SUPER SHIFT, S, exec, grimblast copy area"
+          ", Print, exec, grimblast copy screen"
 
-            # Blue light filter
-            "SUPER, N, exec, hyprctl hyprsunset temperature 1500" # night
-            "SUPER, D, exec, hyprctl hyprsunset identity" # day
+          # Blue light filter
+          "SUPER, N, exec, hyprctl hyprsunset temperature 1500" # night
+          "SUPER, D, exec, hyprctl hyprsunset identity" # day
 
-            # Passthroughs
-            "CONTROL SHIFT, M, pass, class:vesktop"
-            "CONTROL SHIFT, D, pass, class:vesktop"
-          ]
-          ++ (
-            # workspaces
-            # binds $mod + [shift +] {1..9} to [move to] workspace {1..9}
-            builtins.concatLists (
-              builtins.genList (
-                i: let
-                  ws = i + 1;
-                in [
-                  "SUPER, code:1${toString i}, workspace, ${toString ws}"
-                  "SUPER SHIFT, code:1${toString i}, movetoworkspace, ${toString ws}"
-                ]
-              )
-              9
-            )
-          );
+          # Passthroughs
+          "CONTROL SHIFT, M, pass, class:vesktop"
+          "CONTROL SHIFT, D, pass, class:vesktop"
+        ]
+        ++ (
+          # workspaces
+          # binds $mod + [shift +] {1..9} to [move to] workspace {1..9}
+          builtins.concatLists (
+            builtins.genList (
+              i:
+              let
+                ws = i + 1;
+              in
+              [
+                "SUPER, code:1${toString i}, workspace, ${toString ws}"
+                "SUPER SHIFT, code:1${toString i}, movetoworkspace, ${toString ws}"
+              ]
+            ) 9
+          )
+        );
       };
     };
 

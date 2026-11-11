@@ -8,7 +8,24 @@
 
   desktop = {
     enable = true;
-    wm.scaling = 1.67;
+    wm.monitors = [
+      {
+        name = "eDP-1";
+        resolution = "3840x2400";
+        position = "0x0";
+        scale = 2.0;
+      }
+      {
+        name = "DP-9";
+        resolution = "1920x1080";
+        position = "1920x0";
+      }
+      {
+        name = "DP-7";
+        resolution = "1920x1080";
+        position = "3840x0";
+      }
+    ];
   };
 
   suites.robotics = {
