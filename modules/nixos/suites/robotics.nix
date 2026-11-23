@@ -56,11 +56,9 @@ in {
       limelight-hardware-manager
       rev-hardware-client-2
     ];
-
-    # FIRST DS Watching Workaround
-    environment.variables = {
-      DOTNET_hostBuilder__reloadConfigOnChange = "false";
-    };
+    
+    # For proper simulation support
+    services.avahi.publish.userServices = true;
 
     # AdvantageScope XR (CHECK WHICH ONES OF THESE ARE NEEDED AND MAYBE CONTRIBUTE TO FRC-NIX WITH PORT INSTRUCTIONS TO GET THIS RIGHT)
     networking.firewall.allowedTCPPorts = [56328 56329];

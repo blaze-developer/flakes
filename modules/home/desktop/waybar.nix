@@ -12,6 +12,7 @@ in {
       enable = true;
 
       settings.mainBar = {
+        reload_style_on_change = true;
         layer = "top";
         position = "top";
         modules-left = [
@@ -84,9 +85,7 @@ in {
         };
       };
 
-      # style = ''
-
-      # '';
+      style = lib.strings.replaceString "<home>" config.home.homeDirectory (builtins.readFile ./styles/waybar.css);
     };
   };
 }

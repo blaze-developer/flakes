@@ -100,7 +100,6 @@
       };
       extensions = with pkgs.nix-vscode-extensions.vscode-marketplace; [
         jnoortheen.nix-ide
-        # dlasagno.wal-theme
         mkhl.direnv
 
         # Java
