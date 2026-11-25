@@ -16,12 +16,12 @@
         scale = 2.0;
       }
       {
-        name = "DP-8";
+        name = "";
         resolution = "1920x1080";
         position = "1920x0";
       }
       {
-        name = "DP-6";
+        name = "";
         resolution = "1920x1080";
         position = "3840x0";
       }
