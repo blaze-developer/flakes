@@ -58,7 +58,10 @@ in {
     ];
     
     # For proper simulation support
-    services.avahi.publish.userServices = true;
+    services.avahi.settings.publish = {
+      disable-user-service-publishing = false;
+      publish-addresses = true;
+    };
 
     # AdvantageScope XR (CHECK WHICH ONES OF THESE ARE NEEDED AND MAYBE CONTRIBUTE TO FRC-NIX WITH PORT INSTRUCTIONS TO GET THIS RIGHT)
     networking.firewall.allowedTCPPorts = [56328 56329];
