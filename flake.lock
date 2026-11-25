@@ -64,11 +64,11 @@
         "nixpkgs": "nixpkgs_2"
       },
       "locked": {
-        "lastModified": 1793957770,
-        "narHash": "sha256-KBaNj/Fmx86S+q0NVY9w64KkozQigh5JaNoYX489mW0=",
+        "lastModified": 1795576920,
+        "narHash": "sha256-tx7biE2opRfICDEwxYGlUJ39fus/eJzYs55qBImxe4M=",
         "owner": "blaze-developer",
         "repo": "frc-nix",
-        "rev": "b48ab9113cacc41e7a18de350a5004fd24615a11",
+        "rev": "015c808a227cad311d21064df66fd77400a46f62",
         "type": "github"
       },
       "original": {
