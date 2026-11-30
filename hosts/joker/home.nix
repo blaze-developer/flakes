@@ -15,16 +15,16 @@
         position = "0x500";
         scale = 2.0;
       }
-      {
-        name = "";
-        resolution = "1920x1080";
-        position = "1920x0";
-      }
-      {
-        name = "";
-        resolution = "1920x1080";
-        position = "3840x0";
-      }
+      # {
+      #   name = "";
+      #   resolution = "1920x1080";
+      #   position = "1920x0";
+      # }
+      # {
+      #   name = "";
+      #   resolution = "1920x1080";
+      #   position = "3840x0";
+      # }
     ];
   };
 

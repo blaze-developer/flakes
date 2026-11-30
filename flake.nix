@@ -6,9 +6,7 @@
     nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
     stable.url = "github:nixos/nixpkgs/nixos-25.11";
 
-    frc-nix = {
-      url = "github:blaze-developer/frc-nix/myalpha/2027";
-    };
+    frc-nix.url = "github:frc4451/frc-nix";
 
     home-manager = {
       url = "github:nix-community/home-manager";
