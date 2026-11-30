@@ -122,7 +122,7 @@
     settings = {
       user = {
         name = "blaze-developer";
-        email = "bryceblazegaming@gmail.com";
+        email = "bryce@blazedeveloper.com";
       };
       init.defaultBranch = "main";
       push.autoSetupRemote = true;

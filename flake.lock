@@ -64,11 +64,11 @@
         "nixpkgs": "nixpkgs_2"
       },
       "locked": {
-        "lastModified": 1796021122,
-        "narHash": "sha256-der8Zd6bYXx3DuvDogedfH0y88UKpk21PBidq3k2l2E=",
+        "lastModified": 1796023529,
+        "narHash": "sha256-1AcyvwgpSmlDs5/jnrESx67sxEawkZLhhWRz2IgX6v8=",
         "owner": "frc4451",
         "repo": "frc-nix",
-        "rev": "9b4a088bfe038761def50ffee50bf872953f7beb",
+        "rev": "54e2228f3110c6b1c6aeb1874d9cca436d3bd836",
         "type": "github"
       },
       "original": {
