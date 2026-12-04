@@ -188,4 +188,6 @@
   '';
 
   programs.direnv.enable = true;
+
+  services.fwupd.enable = true;
 }

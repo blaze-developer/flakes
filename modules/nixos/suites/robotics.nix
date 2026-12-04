@@ -24,12 +24,12 @@ in {
         wpilib.sysid
         wpilib.wpical
         wpilib.firstdriverstation
-        wpilib.roborioteamnumbersetter
 
         advantagescope
         limelight-hardware-manager
         pathplanner
         choreo
+        elastic-dashboard
 
         android-tools
         arduino-cli
