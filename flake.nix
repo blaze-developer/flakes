@@ -6,7 +6,7 @@
     nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
     stable.url = "github:nixos/nixpkgs/nixos-25.11";
 
-    frc-nix.url = "github:blaze-developer/frc-nix/2027-wpilib";
+    frc-nix.url = "github:blaze-developer/frc-nix/2027-vscode-ext";
 
     home-manager = {
       url = "github:nix-community/home-manager";
