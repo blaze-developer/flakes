@@ -8,15 +8,14 @@
 }
 
 window#waybar {
-    background-color: @background;
+    background-color: alpha(@background, 0.85);
     color: #ffffff;
     transition-property: background-color;
     transition-duration: .5s;
-    opacity: 0.85;
 }
 
 window#waybar.hidden {
-    opacity: 0.2;
+    background-color: alpha(@background, 0.2);
 }
 
 window#waybar.termite {
@@ -84,7 +83,6 @@ button:hover {
 #mpd {
     padding: 0 10px;
     color: @foreground;
-    background-color: @background;
 }
 
 #window,

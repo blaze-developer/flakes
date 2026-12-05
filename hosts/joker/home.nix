@@ -28,8 +28,5 @@
     ];
   };
 
-  suites.robotics = {
-    enable = true;
-    systemcore = true;
-  };
+  suites.robotics.enable = true;
 }
