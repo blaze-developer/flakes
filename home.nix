@@ -101,6 +101,7 @@
       extensions = with pkgs.nix-vscode-extensions.vscode-marketplace; [
         jnoortheen.nix-ide
         mkhl.direnv
+        esbenp.prettier-vscode
 
         # Java
         redhat.java

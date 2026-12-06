@@ -64,11 +64,11 @@
         "nixpkgs": "nixpkgs_2"
       },
       "locked": {
-        "lastModified": 1796095690,
-        "narHash": "sha256-G0fn4jcKH/8eK3l6nCNKBR6HGmCqU88tCdwpn/S8AI4=",
+        "lastModified": 1796526750,
+        "narHash": "sha256-yu5rsJrXvldSPcOY+g15NmHUgyZFH2yYVoVAXNztMyc=",
         "owner": "blaze-developer",
         "repo": "frc-nix",
-        "rev": "b2c8ad3965c54b5b14d1355c96b9de92158b7062",
+        "rev": "ab00483ea19032687e2c25c4a39bee3772a46f97",
         "type": "github"
       },
       "original": {
@@ -155,11 +155,11 @@
     },
     "nixpkgs_2": {
       "locked": {
-        "lastModified": 1788752844,
-        "narHash": "sha256-VaWGJ6+cIYN2erfSecbRV+4ljI185Ty2wUrXyvQbgOw=",
+        "lastModified": 1791734076,
+        "narHash": "sha256-i5qk1kLiit98rRbh1AXmWBNT9QXC/y4l5Wk/u5EdpDQ=",
         "owner": "NixOS",
         "repo": "nixpkgs",
-        "rev": "dc5d91f840324650bac8c379428c7037a416959a",
+        "rev": "7fd4004d0511991fff3a0524856a9be09e28c5f0",
         "type": "github"
       },
       "original": {
