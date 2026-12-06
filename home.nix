@@ -40,12 +40,7 @@
     python3
     nodejs
 
-    unityhub
-    jetbrains.rider
-    blender
-
     orca-slicer
-
     okteta
 
     # Cli Apps

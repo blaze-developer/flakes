@@ -3,18 +3,31 @@
   config,
   pkgs,
   ...
-}:
-let
+}: let
   cfg = config.desktop.wm;
-in
-{
+
+  # Helper function for calling dispatchers on binds
+  mkBindFlags = keys: dispatch: flags: {
+    _args = [
+      keys
+      (lib.generators.mkLuaInline dispatch)
+      flags
+    ];
+  };
+
+  mkBindExecFlags = keys: command: flags: mkBindFlags keys "hl.dsp.exec_cmd(\"${command}\")" flags;
+
+  # Default flag assignment
+  mkBind = keys: dispatch: mkBindFlags keys dispatch {};
+  mkBindExec = keys: command: mkBindExecFlags keys command {};
+in {
   options.desktop.wm = {
     enable = lib.mkEnableOption "a window manager";
     monitors = lib.mkOption {
       type = lib.types.listOf (
         lib.types.submodule {
           options = {
-            name = lib.mkOption { type = lib.types.str; };
+            name = lib.mkOption {type = lib.types.str;};
             resolution = lib.mkOption {
               type = lib.types.str;
               default = "preferred";
@@ -45,163 +58,161 @@ in
       enable = true;
       package = null;
       portalPackage = null;
-      systemd.variables = [ "--all" ];
-      configType = "hyprlang";
+      systemd.variables = ["--all"];
+      configType = "lua";
       settings = {
-
-        monitor = map (
-          {
-            name,
-            resolution,
-            position,
-            scale,
-          }:
-          "${name}, ${resolution}, ${position}, ${toString scale}"
-        ) cfg.monitors;
+        monitor =
+          map (
+            {
+              name,
+              resolution,
+              position,
+              scale,
+            }: {
+              inherit position scale;
+              output = name;
+              mode = resolution;
+            }
+          )
+          cfg.monitors;
 
         env = [
-          "QT_SCREEN_SCALE_FACTORS,${
-            lib.strings.concatStringsSep ";" (map ({ name, scale, ... }: "${name}=${toString scale}") cfg.monitors)
-          }"
-          "ELECTRON_OZONE_PLATFORM_HINT,auto"
+          {
+            _args = [
+              "QT_SCREEN_SCALE_FACTORS"
+              (lib.strings.concatStringsSep ";" (
+                map ({
+                  name,
+                  scale,
+                  ...
+                }: "${name}=${toString scale}")
+                cfg.monitors
+              ))
+            ];
+          }
+          # {
+          #   _args = [
+          #     "ELECTRON_OZONE_PLATFORM_HINT"
+          #     "auto"
+          #   ];
+          # }
         ];
 
-        general = {
-          gaps_in = 5;
-          gaps_out = 20;
-          border_size = 2;
-          resize_on_border = true;
-          allow_tearing = false;
-          layout = "dwindle";
-        };
-
-        dwindle = {
-          preserve_split = true;
-        };
-
-        decoration = {
-          rounding = 10;
-          rounding_power = 2;
-          active_opacity = 1.0;
-          inactive_opacity = 1.0;
-
-          shadow = {
-            enabled = true;
-            range = 4;
-            render_power = 3;
-            color = "rgba(1a1a1aee)";
+        config = {
+          general = {
+            gaps_in = 5;
+            gaps_out = 20;
+            border_size = 2;
+            resize_on_border = true;
+            allow_tearing = false;
+            layout = "dwindle";
           };
 
-          blur = {
-            enabled = true;
-            size = 3;
-            passes = 1;
-            vibrancy = 0.1696;
+          dwindle = {
+            preserve_split = true;
+          };
+
+          decoration = {
+            rounding = 10;
+            rounding_power = 2;
+            active_opacity = 1.0;
+            inactive_opacity = 1.0;
+
+            shadow = {
+              enabled = true;
+              range = 4;
+              render_power = 3;
+              color = "rgba(1a1a1aee)";
+            };
+
+            blur = {
+              enabled = true;
+              size = 3;
+              passes = 1;
+              vibrancy = 0.1696;
+            };
+          };
+
+          misc = {
+            disable_hyprland_logo = true;
+          };
+
+          xwayland = {
+            force_zero_scaling = true;
           };
         };
 
-        misc = {
-          disable_hyprland_logo = true;
+        # Autostart event listener
+        on = {
+          _args = [
+            "hyprland.start"
+            (lib.generators.mkLuaInline ''
+              function()
+                hl.exec_cmd("waybar & hyprsunset & awww-daemon")
+              end
+            '')
+          ];
         };
 
-        xwayland = {
-          force_zero_scaling = true;
-        };
+        bind =
+          [
+            # Shortcuts / Program Opening
+            (mkBindExec "SUPER + RETURN" "alacritty")
+            (mkBindExec "SUPER + SPACE" "killall wofi & wofi --show drun -GI")
+            (mkBindExec "SUPER + B" "floorp")
 
-        windowrule = [
-          # XWayland window warning!
-          # (
-          #   let
-          #     red = "rgb(240, 60, 40)";
-          #     yellow = "rgb(248, 218, 68)";
-          #     n = 3; # number of stripes
-          #     stripe = builtins.concatStringsSep " " (
-          #       builtins.genList (i: if lib.mod i 2 == 0 then red else yellow) (n)
-          #     );
-          #   in
-          #     "border_color ${red}, match:xwayland true"
-          # )
-        ];
+            # Navigation
+            (mkBind "SUPER + M" "hl.dsp.exit()")
+            (mkBind "SUPER + F" "hl.dsp.window.float()")
+            (mkBind "SUPER + SHIFT + F" "hl.dsp.window.fullscreen()")
+            (mkBind "SUPER + J" "hl.dsp.layout(\"togglesplit\")")
+            (mkBind "SUPER + C" "hl.dsp.window.close()")
 
-        exec-once = [
-          "waybar"
-          "hyprsunset"
-          "awww-daemon"
-        ];
+            # Mouse controls
+            (mkBindFlags "SUPER + mouse:272" "hl.dsp.window.drag()" {mouse = true;})
+            (mkBindFlags "SUPER + SHIFT + mouse:272" "hl.dsp.window.resize()" {mouse = true;})
 
-        # Repeatable Bindings on Hold
-        bindel = [
-          ", XF86MonBrightnessUp, exec, brightnessctl -e4 -n2 set 5%+"
-          ", XF86MonBrightnessDown, exec, brightnessctl -e4 -n2 set 5%-"
+            # Screen
+            (mkBindExec "SUPER + SHIFT + S" "grimblast copy area")
+            (mkBindExec "PRINT" "grimblast copy screen")
 
-          ", XF86AudioMute, exec, wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"
-          ", XF86AudioMicMute, exec, wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle"
-          ", XF86AudioRaiseVolume, exec, wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ 5%+"
-          ", XF86AudioLowerVolume, exec, wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-"
-        ];
+            (mkBindExecFlags "XF86MonBrightnessUp" "brightnessctl -e4 -n2 set 5%+" {repeating = true;})
+            (mkBindExecFlags "XF86MonBrightnessDown" "brightnessctl -e4 -n2 set 5%-" {repeating = true;})
 
-        # Bindings always available
-        bindl = [
-          ", XF86AudioPlay, exec, playerctl play-pause"
-        ];
+            # Blue light filter
+            (mkBindExec "SUPER + N" "hyprctl hyprsunset temperature 1500")
+            (mkBindExec "SUPER + D" "hyprctl hyprsunset identity")
 
-        # Mouse bindings
-        bindm = [
-          "SUPER, mouse:272, movewindow"
-          "SUPER, mouse:273, resizewindow"
-          "SUPER SHIFT, mouse:272, resizewindow"
-        ];
+            # Media controls
+            (mkBindExec "XF86AudioPlay" "playerctl play-pause")
+            (mkBindExecFlags "XF86AudioMute" "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle" {repeating = true;})
+            (mkBindExecFlags "XF86AudioMicMute" "wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle" {repeating = true;})
+            (mkBindExecFlags "XF86AudioRaiseVolume" "wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ 5%+" {repeating = true;})
+            (mkBindExecFlags "XF86AudioLowerVolume" "wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-" {repeating = true;})
 
-        # Bindings only available when unlocked
-        bind = [
-          # Navigation
-          "SUPER, RETURN, exec, alacritty"
-          "SUPER, SPACE, exec, killall &  wofi --show drun -GI"
-          "SUPER, C, killactive,"
-          "SUPER, M, exit,"
-          "SUPER, B, exec, floorp"
-          # "SUPER, P, psuedo,"
-          "SUPER, F, togglefloating"
-          "SUPER SHIFT, F, fullscreen"
-          "SUPER, J, layoutmsg, togglesplit"
-
-          "SUPER, left, movefocus, l"
-          "SUPER, right, movefocus, r"
-          "SUPER, up, movefocus, u"
-          "SUPER, down, movefocus, d"
-
-          # Scrolling
-          "SUPER, mouse_down, workspace, e+1"
-          "SUPER, mouse_up, workspace, e-1"
-
-          # FKeys
-          "SUPER SHIFT, S, exec, grimblast copy area"
-          ", Print, exec, grimblast copy screen"
-
-          # Blue light filter
-          "SUPER, N, exec, hyprctl hyprsunset temperature 1500" # night
-          "SUPER, D, exec, hyprctl hyprsunset identity" # day
-
-          # Passthroughs
-          "CONTROL SHIFT, M, pass, class:vesktop"
-          "CONTROL SHIFT, D, pass, class:vesktop"
-        ]
-        ++ (
-          # workspaces
-          # binds $mod + [shift +] {1..9} to [move to] workspace {1..9}
-          builtins.concatLists (
-            builtins.genList (
-              i:
-              let
-                ws = i + 1;
-              in
-              [
-                "SUPER, code:1${toString i}, workspace, ${toString ws}"
-                "SUPER SHIFT, code:1${toString i}, movetoworkspace, ${toString ws}"
-              ]
-            ) 9
-          )
-        );
+            # Passthroughs
+            # "CONTROL SHIFT, M, pass, class:vesktop"
+            # "CONTROL SHIFT, D, pass, class:vesktop"
+          ]
+          ++ (
+            builtins.concatLists [
+              # Workspaces
+              # binds $mod + [shift +] {1..9} to [move to] workspace {1..9}
+              (builtins.concatLists (builtins.genList (
+                  i: let
+                    ws = i + 1;
+                  in [
+                    (mkBind "SUPER + code:1${toString i}" "hl.dsp.focus({ workspace = ${toString ws} })")
+                    # (mkBind "SUPER + SHIFT + code:1${toString i}" "movetoworkspace, ${toString ws}")
+                  ]
+                )
+                9))
+              # Move focus with direction
+              (
+                map (direction: mkBind "SUPER + ${direction}" "hl.dsp.focus({ direction = \"${direction}\" })") ["left" "right" "up" "down"]
+              )
+            ]
+          );
       };
     };
 

@@ -55,7 +55,7 @@ in {
       wpilib.firstdriverstation
       limelight-hardware-manager
     ];
-    
+
     # For proper simulation support
     services.avahi.settings.publish = {
       disable-user-service-publishing = false;

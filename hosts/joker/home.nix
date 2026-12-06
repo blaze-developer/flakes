@@ -1,10 +1,15 @@
-{...}: {
+{lib, ...}: {
   imports = [../../modules/home];
 
   home.stateVersion = "25.11";
 
   # Bluetooth stuff'
-  wayland.windowManager.hyprland.settings.exec-once = ["blueman-applet"];
+  # wayland.windowManager.hyprland.settings.on = {
+  #   _args = [
+  #     "hyprland.start"
+  #     (lib.generators.mkLuaInline ''hl.exec_cmd("blueman-applet")'')
+  #   ];
+  # };
 
   desktop = {
     enable = true;

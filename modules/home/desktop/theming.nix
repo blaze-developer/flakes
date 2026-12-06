@@ -31,13 +31,13 @@ in {
 
     programs.bash.enable = true; # Enable bash to have bashrc work
 
-    wayland.windowManager.hyprland.settings = {
-      source = "~/.cache/wal/colors-hyprland.conf";
+    # wayland.windowManager.hyprland.settings = {
+    #   source = "~/.cache/wal/colors-hyprland.conf";
 
-      general = {
-        "col.active_border" = "$color6 $color7 45deg";
-        "col.inactive_border" = "$background";
-      };
-    };
+    #   config.general = {
+    #     "col.active_border" = "$color6 $color7 45deg";
+    #     "col.inactive_border" = "$background";
+    #   };
+    # };
   };
 }
