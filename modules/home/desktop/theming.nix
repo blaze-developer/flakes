@@ -23,20 +23,33 @@ in {
       });
     };
 
-    home.file.".config/wal/templates/colors-hyprland.conf".source = ./templates/colors-hyprland.conf;
-
     programs.bash.initExtra = ''
       (cat ~/.cache/wal/sequences &)
     '';
 
     programs.bash.enable = true; # Enable bash to have bashrc work
 
-    # wayland.windowManager.hyprland.settings = {
-    #   source = "~/.cache/wal/colors-hyprland.conf";
+    # Add variable colors to hyprland lua config
+    home.file.".config/wal/templates/colors-hyprland.lua".source = ./templates/colors-hyprland.lua;
 
-    #   config.general = {
-    #     "col.active_border" = "$color6 $color7 45deg";
-    #     "col.inactive_border" = "$background";
+    wayland.windowManager.hyprland = {
+      extraLuaFiles = {
+        "theming" = ''
+          require("~/.cache/wal/colors-hyprland.lua")
+        '';
+      };
+
+      settings.config.general.col = {
+        active_border = lib.generators.mkLuaInline ''{ colors = { color6, color7 }, angle = 45.0 }'';
+        inactive_border = lib.generators.mkLuaInline ''background'';
+      };
+    };
+
+    # Style hyprtoolkit applications
+    # programs.hyprtoolkit = {
+    #   enable = true;
+    #   settings = {
+
     #   };
     # };
   };

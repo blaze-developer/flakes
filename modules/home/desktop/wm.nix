@@ -66,7 +66,7 @@ in {
       enable = true;
       package = null;
       portalPackage = null;
-      systemd.variables = ["--all"];
+      # systemd.variables = ["--all"];
       configType = "lua";
       settings = {
         monitor =
@@ -173,7 +173,7 @@ in {
             (mkBind "SUPER + M" "hl.dsp.exit()")
             (mkBind "SUPER + F" "hl.dsp.window.float()")
             (mkBind "SUPER + SHIFT + F" "hl.dsp.window.fullscreen()")
-            (mkBind "SUPER + J" "hl.dsp.layout(\"togglesplit\")")
+            (mkBind "SUPER + J" ''hl.dsp.layout("togglesplit")'')
             (mkBind "SUPER + C" "hl.dsp.window.close()")
 
             # Mouse controls
@@ -203,10 +203,11 @@ in {
             # "CONTROL SHIFT, D, pass, class:vesktop"
           ]
           ++ (
-            builtins.concatLists [
+            lib.lists.flatten [
               # Workspaces
               # binds $mod + [shift +] {1..9} to [move to] workspace {1..9}
-              (builtins.concatLists (builtins.genList (
+              (
+                builtins.genList (
                   i: let
                     ws = i + 1;
                   in [
@@ -214,7 +215,8 @@ in {
                     (mkBind "SUPER + SHIFT + code:1${toString i}" "hl.dsp.window.move({ workspace = ${toString ws} })")
                   ]
                 )
-                9))
+                9
+              )
               # Move focus with direction
               (
                 map (direction: mkBind "SUPER + ${direction}" ''hl.dsp.focus({ direction = "${direction}" })'') ["left" "right" "up" "down"]
@@ -224,6 +226,7 @@ in {
       };
     };
 
+    services.hyprlauncher.enable = true;
     programs.wofi.enable = true;
 
     home.packages = with pkgs; [
