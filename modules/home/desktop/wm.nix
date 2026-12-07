@@ -6,6 +6,14 @@
 }: let
   cfg = config.desktop.wm;
 
+  # Helper function for making environment variables
+  mkEnv = key: value: {
+    _args = [
+      key
+      value
+    ];
+  };
+
   # Helper function for calling dispatchers on binds
   mkBindFlags = keys: dispatch: flags: {
     _args = [
@@ -15,7 +23,7 @@
     ];
   };
 
-  mkBindExecFlags = keys: command: flags: mkBindFlags keys "hl.dsp.exec_cmd(\"${command}\")" flags;
+  mkBindExecFlags = keys: command: flags: mkBindFlags keys ''hl.dsp.exec_cmd("${command}")'' flags;
 
   # Default flag assignment
   mkBind = keys: dispatch: mkBindFlags keys dispatch {};
@@ -116,7 +124,7 @@ in {
             rounding = 10;
             rounding_power = 2;
             active_opacity = 1.0;
-            inactive_opacity = 1.0;
+            inactive_opacity = 0.95;
 
             shadow = {
               enabled = true;
@@ -203,13 +211,13 @@ in {
                     ws = i + 1;
                   in [
                     (mkBind "SUPER + code:1${toString i}" "hl.dsp.focus({ workspace = ${toString ws} })")
-                    # (mkBind "SUPER + SHIFT + code:1${toString i}" "movetoworkspace, ${toString ws}")
+                    (mkBind "SUPER + SHIFT + code:1${toString i}" "hl.dsp.window.move({ workspace = ${toString ws} })")
                   ]
                 )
                 9))
               # Move focus with direction
               (
-                map (direction: mkBind "SUPER + ${direction}" "hl.dsp.focus({ direction = \"${direction}\" })") ["left" "right" "up" "down"]
+                map (direction: mkBind "SUPER + ${direction}" ''hl.dsp.focus({ direction = "${direction}" })'') ["left" "right" "up" "down"]
               )
             ]
           );

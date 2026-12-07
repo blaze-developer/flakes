@@ -7,13 +7,14 @@
 }: let
   cfg = config.suites.gaming;
 in {
-  imports = [inputs.aagl.nixosModules.default];
+  # imports = [inputs.aagl.nixosModules.default];
 
   options.suites.gaming.enable = lib.mkEnableOption "Games";
+  options.suites.gaming.animeGame = lib.mkEnableOption "Anime Games";
 
   config = lib.mkIf cfg.enable {
     # Honkers Railway Game
-    programs.honkers-railway-launcher.enable = true;
+    # programs.honkers-railway-launcher.enable = true;
 
     environment.systemPackages = [
       # Switch Emulator
