@@ -28,16 +28,16 @@
         "nixpkgs": "nixpkgs"
       },
       "locked": {
-        "lastModified": 1796526750,
-        "narHash": "sha256-yu5rsJrXvldSPcOY+g15NmHUgyZFH2yYVoVAXNztMyc=",
+        "lastModified": 1796526909,
+        "narHash": "sha256-61YLjcHSwNx5x9Nc6jrVdvFTqSYpGwxbOf5kyqSINzQ=",
         "owner": "blaze-developer",
         "repo": "frc-nix",
-        "rev": "ab00483ea19032687e2c25c4a39bee3772a46f97",
+        "rev": "6086093f91b82188cbe8bd86789123f6d2bbcace",
         "type": "github"
       },
       "original": {
         "owner": "blaze-developer",
-        "ref": "2027-vscode-ext",
+        "ref": "2027-wpilib",
         "repo": "frc-nix",
         "type": "github"
       }
